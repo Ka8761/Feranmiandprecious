@@ -16,22 +16,22 @@ const lines = [
   {
     d: "M 80 0 C 220 300, -60 600, 120 900 S 20 1500, 140 1800 S -20 2400, 110 2700 S 60 3500, 130 4000",
     color: "#6E1423",
-    opacity: 0.4,
+    opacity: 0.14,
   },
   {
     d: "M 920 0 C 780 350, 1060 700, 880 1050 S 980 1650, 860 2000 S 1040 2600, 890 2900 S 940 3600, 870 4000",
     color: "#C9A24B",
-    opacity: 0.6,
+    opacity: 0.22,
   },
   {
     d: "M 270 0 C 360 250, 180 500, 290 850 S 210 1400, 300 1750 S 190 2300, 280 2650 S 230 3500, 310 4000",
     color: "#C9A24B",
-    opacity: 0.4,
+    opacity: 0.14,
   },
   {
     d: "M 730 0 C 640 300, 790 600, 710 950 S 800 1500, 700 1850 S 790 2400, 720 2750 S 780 3500, 690 4000",
     color: "#6E1423",
-    opacity: 0.32,
+    opacity: 0.12,
   },
 ];
 
@@ -62,7 +62,7 @@ export default function ScrollLines() {
             fill="none"
             stroke={l.color}
             strokeOpacity={l.opacity}
-            strokeWidth={1.8}
+            strokeWidth={0.8}
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
           />
