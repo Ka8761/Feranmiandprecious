@@ -33,7 +33,7 @@ export default function LoveNotes() {
             Leave us a message
           </h2>
           <p className="mt-3.5 text-lg text-forest/80">
-            Well wishes, funny memories, advice for the newlyweds — write it
+            Well wishes, funny memories, advice for the newlyweds. Write it
             below and it&apos;ll land straight in our WhatsApp.
           </p>
         </ScrollReveal>
