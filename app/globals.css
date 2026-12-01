@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ivory: #FBF9F4;
-  --color-sage-pale: #EFF2E9;
+  --color-ivory: #FFFFFF;
+  --color-sage-pale: #FFFFFF;
   --color-sage: #7C8F6E;
   --color-forest: #2E3A28;
   --color-wine: #7A2E3D;

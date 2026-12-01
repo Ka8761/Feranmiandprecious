@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
 import { siteConfig } from "@/lib/siteConfig";
+import { openWhatsApp } from "@/lib/whatsapp";
 
 export default function Rsvp() {
   const [name, setName] = useState("");
@@ -20,7 +21,7 @@ export default function Rsvp() {
     }
     setError("");
     const text =
-      `RSVP — ${siteConfig.partnerOne} & ${siteConfig.partnerTwo}'s Wedding\n\n` +
+      `RSVP for ${siteConfig.partnerOne} & ${siteConfig.partnerTwo}'s Wedding\n\n` +
       `Name: ${name.trim()}\n` +
       `Phone: ${phone.trim()}\n` +
       `Response: ${attend}\n` +
@@ -30,7 +31,7 @@ export default function Rsvp() {
 
     const number =
       which === "one" ? siteConfig.whatsapp.numberOne : siteConfig.whatsapp.numberTwo;
-    window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    openWhatsApp(number, text);
   }
 
   return (
@@ -161,7 +162,7 @@ export default function Rsvp() {
               </button>
             </div>
             <p className="mt-4 text-sm text-forest/60">
-              Your RSVP opens as a WhatsApp message, filled in and ready — just
+              Your RSVP opens as a WhatsApp message, filled in and ready. Just
               hit send there.
             </p>
           </div>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion, type Variants } from "framer-motion";
@@ -19,16 +18,24 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-sage-pale pb-20 pt-20 sm:pb-24 sm:pt-24"
-      style={{
-        backgroundImage:
-          "radial-gradient(600px 300px at 15% 0%, rgba(232,184,180,0.35), transparent 60%), radial-gradient(500px 260px at 100% 20%, rgba(124,143,110,0.22), transparent 60%)",
-      }}
+      className="relative overflow-hidden pb-20 pt-20 sm:pb-24 sm:pt-24"
     >
-      <div className="relative z-10 mx-auto max-w-5xl px-6 sm:px-7">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10">
-          {/* Text column */}
-          <div>
+      {/* The two halves of a heart. Each flat edge faces the middle. */}
+      <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="heartLeftHalf" clipPathUnits="objectBoundingBox">
+            <path d="M 1 0.22 C 0.95 0.08, 0.78 0, 0.5 0 C 0.2 0, 0 0.14, 0 0.36 C 0 0.62, 0.45 0.82, 1 1 Z" />
+          </clipPath>
+          <clipPath id="heartRightHalf" clipPathUnits="objectBoundingBox">
+            <path d="M 0 0.22 C 0.05 0.08, 0.22 0, 0.5 0 C 0.8 0, 1 0.14, 1 0.36 C 1 0.62, 0.55 0.82, 0 1 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-7">
+        <div className="grid grid-cols-2 items-center gap-y-12 lg:grid-cols-[1fr_1.5fr_1fr] lg:gap-x-8 lg:gap-y-0">
+          {/* Text: in the middle, centred. On phones it comes first, above the photos. */}
+          <div className="order-first col-span-2 text-center lg:order-none lg:col-span-1">
             <motion.p
               custom={0.05}
               initial="hidden"
@@ -44,7 +51,7 @@ export default function Hero() {
               initial="hidden"
               animate="show"
               variants={rise}
-              className="font-display mt-2 text-[clamp(2.4rem,8vw,5.2rem)] font-semibold leading-[1.05] text-wine-deep"
+              className="font-display mt-2 text-[clamp(2.4rem,8vw,3.9rem)] font-semibold leading-[1.05] text-wine-deep"
             >
               {siteConfig.partnerOne}{" "}
               <span className="font-display italic text-wine">&amp;</span>{" "}
@@ -56,7 +63,7 @@ export default function Hero() {
               initial="hidden"
               animate="show"
               variants={rise}
-              className="mt-5 max-w-lg text-lg text-forest/85"
+              className="mx-auto mt-5 max-w-md text-lg text-forest/85"
             >
               Two families, one story, and a day we can&apos;t wait to share
               with the people we love. We&apos;d be so honoured to have you
@@ -68,7 +75,7 @@ export default function Hero() {
               initial="hidden"
               animate="show"
               variants={rise}
-              className="mt-8 flex flex-wrap gap-x-7 gap-y-2 text-base font-semibold text-forest"
+              className="mt-8 flex flex-wrap justify-center gap-x-7 gap-y-2 text-base font-semibold text-forest"
             >
               <span>{siteConfig.weddingDateDisplay}</span>
               <span>{siteConfig.location}</span>
@@ -79,7 +86,7 @@ export default function Hero() {
               initial="hidden"
               animate="show"
               variants={rise}
-              className="mt-9 flex flex-wrap gap-4"
+              className="mt-9 flex flex-wrap justify-center gap-4"
             >
               <a
                 href="#rsvp"
@@ -100,39 +107,37 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Photo column — larger trapezoid photos touching diagonally */}
+          {/* Left: Feranmi, left half of a heart (flat edge faces the text) */}
           <motion.div
             custom={0.3}
             initial="hidden"
             animate="show"
             variants={rise}
-            className="mx-auto flex w-full max-w-[380px] flex-col gap-0 sm:max-w-[420px] lg:mx-0 lg:max-w-none"
+            className="lg:order-first"
+            style={{ clipPath: "url(#heartLeftHalf)" }}
           >
-            <div
-              className="w-full overflow-hidden"
-              style={{
-                clipPath: "polygon(0 0, 100% 0, 100% 85%, 0 100%)",
-              }}
-            >
-              <Photo
-                src={siteConfig.photos.her}
-                alt={siteConfig.partnerOne}
-                className="aspect-[5/4] w-full rounded-sm border border-forest/10"
-              />
-            </div>
+            <Photo
+              src={siteConfig.photos.him}
+              alt={siteConfig.partnerTwo}
+              imgClassName="object-top"
+              className="aspect-[3/4] w-full"
+            />
+          </motion.div>
 
-            <div
-              className="w-full overflow-hidden"
-              style={{
-                clipPath: "polygon(0 15%, 100% 0, 100% 100%, 0 100%)",
-              }}
-            >
-              <Photo
-                src={siteConfig.photos.him}
-                alt={siteConfig.partnerTwo}
-                className="aspect-[5/4] w-full rounded-sm border border-forest/10"
-              />
-            </div>
+          {/* Right: Precious, right half of a heart (flat edge faces the text) */}
+          <motion.div
+            custom={0.4}
+            initial="hidden"
+            animate="show"
+            variants={rise}
+            style={{ clipPath: "url(#heartRightHalf)" }}
+          >
+            <Photo
+              src={siteConfig.photos.her}
+              alt={siteConfig.partnerOne}
+              imgClassName="object-top"
+              className="aspect-[3/4] w-full"
+            />
           </motion.div>
         </div>
       </div>

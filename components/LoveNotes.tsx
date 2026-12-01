@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
 import { siteConfig } from "@/lib/siteConfig";
+import { openWhatsApp } from "@/lib/whatsapp";
 
 export default function LoveNotes() {
   const [name, setName] = useState("");
@@ -18,13 +19,13 @@ export default function LoveNotes() {
     const text = `A love note for ${siteConfig.partnerOne} & ${siteConfig.partnerTwo}\n\nFrom: ${name.trim()}\n\n${message.trim()}`;
     const number =
       which === "one" ? siteConfig.whatsapp.numberOne : siteConfig.whatsapp.numberTwo;
-    window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    openWhatsApp(number, text);
   }
 
   return (
     <section
       id="notes"
-      className="border-y border-forest/10 bg-ivory py-28"
+      className="border-y border-forest/10 py-28"
     >
       <div className="mx-auto max-w-5xl px-7">
         <ScrollReveal className="mx-auto mb-14 max-w-xl text-center">

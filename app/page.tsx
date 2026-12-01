@@ -1,5 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import DateMarquee from "@/components/DateMarquee";
+import ScrollLines from "@/components/ScrollLines";
 import OurStory from "@/components/OurStory";
 import Details from "@/components/Details";
 import Schedule from "@/components/Schedule";
@@ -12,10 +14,12 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <>
+    <div className="relative">
+      <ScrollLines />
       <Navbar />
       <main>
         <Hero />
+        <DateMarquee />
         <OurStory />
         <Details />
         <Schedule />
@@ -26,6 +30,6 @@ export default function Home() {
       </main>
       <LoveQuote />
       <Footer />
-    </>
+    </div>
   );
 }

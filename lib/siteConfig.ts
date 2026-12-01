@@ -15,11 +15,25 @@ export const siteConfig = {
 
   location: "Oke-Odo, Lagos State",
 
+  // Church (ceremony)
   venue: {
+    name: "The Church",
     address: "51/53 Pipeline Road, Pipeline Bus-stop, Oke-Odo, Lagos State",
-    note: "Reception follows immediately afterwards, at the church hall.",
+    note: "The wedding ceremony holds here.",
   },
   mapsQuery: "51/53 Pipeline Road, Pipeline Bus-stop, Oke-Odo, Lagos",
+
+  // Reception
+  reception: {
+    name: "Sakeena Classy Halls",
+    address:
+      "168, Ekoro Road, Ekoro Junction, Abule Egba, Agbado Oko-Odo LCDA, Lagos 102213",
+    directionsTitle: "By bike or taxi",
+    directions:
+      "If you are coming from Abule Egba main, take the road to Ekoro Junction. Sakeena is right at Ekoro Junction on Ekoro Road, very close to Abule Egba Bus Stop. It is a multi-purpose event center with 2 halls.",
+  },
+  receptionMapsQuery:
+    "Sakeena Classy Halls, 168 Ekoro Road, Ekoro Junction, Abule Egba, Lagos",
 
   colours: {
     title: "Our wedding colours",
@@ -40,7 +54,7 @@ export const siteConfig = {
     {
       time: "Immediately after",
       title: "Reception",
-      desc: "Reception follows straight after, at the church hall.",
+      desc: "Reception follows straight after, at Sakeena Classy Halls, Ekoro Junction, Abule Egba.",
     },
   ],
 

@@ -1,4 +1,4 @@
-
+"use client";
 import { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
 import Photo from "./Photo";

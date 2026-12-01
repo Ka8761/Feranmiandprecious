@@ -3,7 +3,7 @@ import { siteConfig } from "@/lib/siteConfig";
 
 export default function Schedule() {
   return (
-    <section id="schedule" className="bg-sage-pale py-24 sm:py-28">
+    <section id="schedule" className="py-24 sm:py-28">
       <div className="mx-auto max-w-5xl px-6 sm:px-7">
         <ScrollReveal className="mx-auto mb-12 max-w-xl text-center sm:mb-14">
           <h2 className="font-display text-[clamp(2rem,4vw,2.9rem)] font-semibold text-wine-deep">

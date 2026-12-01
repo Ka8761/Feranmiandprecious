@@ -18,7 +18,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-forest/10 bg-ivory/90 backdrop-blur-md">
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-7 py-4">
         <a href="#top" className="font-display text-xl font-semibold text-wine-deep">
-          P &amp; P
+          P&amp;F
         </a>
 
         <ul className="hidden gap-8 md:flex">

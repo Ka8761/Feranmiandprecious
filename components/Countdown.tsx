@@ -38,7 +38,7 @@ export default function Countdown() {
 
   return (
     <div
-      className="mt-14 grid max-w-lg grid-cols-4 gap-3.5"
+      className="mx-auto mt-10 grid max-w-md grid-cols-4 gap-3.5"
       aria-label="Countdown to the wedding"
     >
       {cells.map((c) => (

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/siteConfig";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export default function Footer() {
   return (
@@ -12,20 +13,20 @@ export default function Footer() {
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-5">
           <a
-            href={`https://wa.me/${siteConfig.whatsapp.numberOne}`}
+            href={whatsappUrl(siteConfig.whatsapp.numberOne)}
             target="_blank"
             rel="noopener"
             className="inline-flex items-center gap-2 rounded-sm border border-forest/15 px-[18px] py-2.5 text-sm font-semibold transition-colors hover:border-wine-deep"
           >
-            {siteConfig.partnerOne} — {siteConfig.whatsapp.numberOneDisplay}
+            {siteConfig.partnerOne} ( {siteConfig.whatsapp.numberOneDisplay} )
           </a>
           <a
-            href={`https://wa.me/${siteConfig.whatsapp.numberTwo}`}
+            href={whatsappUrl(siteConfig.whatsapp.numberTwo)}
             target="_blank"
             rel="noopener"
             className="inline-flex items-center gap-2 rounded-sm border border-forest/15 px-[18px] py-2.5 text-sm font-semibold transition-colors hover:border-wine-deep"
           >
-            {siteConfig.partnerTwo} — {siteConfig.whatsapp.numberTwoDisplay}
+            {siteConfig.partnerTwo} ( {siteConfig.whatsapp.numberTwoDisplay} )
           </a>
         </div>
         <p className="mt-8 text-sm text-forest/55">
