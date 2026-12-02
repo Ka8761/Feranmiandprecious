@@ -94,11 +94,11 @@ export default function Hero() {
               >
                 RSVP
               </a>
-              <a
-                href="#story"
+                            <a
+                href="#directions"
                 className="inline-flex items-center justify-center rounded-sm border border-wine-deep px-7 py-3.5 text-sm font-semibold text-wine-deep transition-colors hover:bg-wine-deep hover:text-ivory"
               >
-                Read our story
+                Get directions
               </a>
             </motion.div>
 

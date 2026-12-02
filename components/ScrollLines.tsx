@@ -1,19 +1,19 @@
-
 "use client";
 
+import { useEffect, useRef } from "react";
 import {
   motion,
   useMotionTemplate,
+  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
 
-import { useRef } from "react";
-
 // Soft, curvy lines that run down the whole page, BEHIND the content.
-// They scroll with the page and are revealed progressively as you scroll.
+// They scroll with the page and are revealed downward as you scroll.
+// Edit, add or remove entries freely.
 const lines = [
   {
     d: "M 80 0 C 220 300, -60 600, 120 900 S 20 1500, 140 1800 S -20 2400, 110 2700 S 60 3500, 130 4000",
@@ -37,53 +37,58 @@ const lines = [
   },
 ];
 
-// How much of the page height is already showing at the very top.
-const START = 22;
+// How far down the screen the lines reach, as a fraction of the screen height.
+// 1 = they are drawn right down to the bottom edge of the phone screen.
+const LEAD = 1;
 
 export default function ScrollLines() {
-  const containerRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const smoothY = useSpring(scrollY, { stiffness: 120, damping: 28, mass: 0.3 });
 
-  // Track the complete page scroll, including on mobile.
-  const { scrollYProgress } = useScroll();
+  // Page and screen height, measured in the browser. Starts "hidden" until measured.
+  const dims = useRef({ page: 1_000_000, view: 800 });
+  const tick = useMotionValue(0);
 
-  // Smooth out movement without making the animation lag behind scrolling.
-  const smooth = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 30,
-    mass: 0.2,
-    restDelta: 0.001,
+  useEffect(() => {
+    const measure = () => {
+      dims.current = {
+        page: Math.max(document.documentElement.scrollHeight, 1),
+        view: window.innerHeight,
+      };
+      tick.set(tick.get() + 1); // forces the clip to recalculate
+    };
+
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+
+    return () => {
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("load", measure);
+      ro.disconnect();
+    };
+  }, [tick]);
+
+  // Percent of the page still hidden at the bottom. The reveal front follows
+  // the bottom edge of the screen, so lines draw downward as you scroll.
+  const hidden = useTransform([smoothY, tick], ([y]: number[]) => {
+    const { page, view } = dims.current;
+    const revealed = Math.min(page, y + view * LEAD);
+    return Math.max(0, (1 - revealed / page) * 100);
   });
-
-  // Reveal the lines progressively as the user scrolls down.
-  const hidden = useTransform(
-    smooth,
-    [0, 1],
-    [100 - START, 0]
-  );
-
   const clip = useMotionTemplate`inset(0 0 ${hidden}% 0)`;
 
   return (
+    // Behind everything (-z-10), stretched over the full page height.
     <motion.div
-      ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      style={
-        reduce
-          ? undefined
-          : {
-              clipPath: clip,
-              WebkitClipPath: clip,
-              willChange: "clip-path",
-            }
-      }
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden will-change-[clip-path]"
+      style={reduce ? undefined : { clipPath: clip, WebkitClipPath: clip }}
     >
-      <svg
-        className="h-full w-full"
-        viewBox="0 0 1000 4000"
-        preserveAspectRatio="none"
-      >
+      <svg className="h-full w-full" viewBox="0 0 1000 4000" preserveAspectRatio="none">
         {lines.map((l) => (
           <path
             key={l.d}

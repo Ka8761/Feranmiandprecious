@@ -11,6 +11,7 @@ import Rsvp from "@/components/Rsvp";
 import Gifts from "@/components/Gifts";
 import LoveQuote from "@/components/LoveQuote";
 import Footer from "@/components/Footer";
+import Directions from "@/components/Directions";
 
 export default function Home() {
   return (
@@ -22,7 +23,8 @@ export default function Home() {
         <DateMarquee />
         {/* <OurStory /> */}
         <Details />
-        <Schedule />
+                <Schedule />
+        <Directions />
         <Gallery />
         <LoveNotes />
         <Rsvp />
