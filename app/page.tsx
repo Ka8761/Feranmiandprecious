@@ -23,8 +23,8 @@ export default function Home() {
         <DateMarquee />
         {/* <OurStory /> */}
         <Details />
+          <Directions />
                 <Schedule />
-        <Directions />
         <Gallery />
         <LoveNotes />
         <Rsvp />
