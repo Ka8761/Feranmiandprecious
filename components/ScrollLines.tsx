@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -9,9 +10,10 @@ import {
   useTransform,
 } from "framer-motion";
 
+import { useRef } from "react";
+
 // Soft, curvy lines that run down the whole page, BEHIND the content.
-// They scroll with the page and are revealed downward as you scroll.
-// Edit, add or remove entries freely.
+// They scroll with the page and are revealed progressively as you scroll.
 const lines = [
   {
     d: "M 80 0 C 220 300, -60 600, 120 900 S 20 1500, 140 1800 S -20 2400, 110 2700 S 60 3500, 130 4000",
@@ -35,26 +37,53 @@ const lines = [
   },
 ];
 
-// How much of the page height is already showing when you are at the very top (percent).
+// How much of the page height is already showing at the very top.
 const START = 22;
 
 export default function ScrollLines() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
 
-  // Percent of the page still hidden at the bottom: shrinks to 0 as you scroll down.
-  const hidden = useTransform(smooth, [0, 1], [100 - START, 0]);
+  // Track the complete page scroll, including on mobile.
+  const { scrollYProgress } = useScroll();
+
+  // Smooth out movement without making the animation lag behind scrolling.
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 30,
+    mass: 0.2,
+    restDelta: 0.001,
+  });
+
+  // Reveal the lines progressively as the user scrolls down.
+  const hidden = useTransform(
+    smooth,
+    [0, 1],
+    [100 - START, 0]
+  );
+
   const clip = useMotionTemplate`inset(0 0 ${hidden}% 0)`;
 
   return (
-    // Behind everything (-z-10), stretched over the full page height.
     <motion.div
+      ref={containerRef}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      style={reduce ? undefined : { clipPath: clip, WebkitClipPath: clip }}
+      style={
+        reduce
+          ? undefined
+          : {
+              clipPath: clip,
+              WebkitClipPath: clip,
+              willChange: "clip-path",
+            }
+      }
     >
-      <svg className="h-full w-full" viewBox="0 0 1000 4000" preserveAspectRatio="none">
+      <svg
+        className="h-full w-full"
+        viewBox="0 0 1000 4000"
+        preserveAspectRatio="none"
+      >
         {lines.map((l) => (
           <path
             key={l.d}
