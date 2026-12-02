@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import DateMarquee from "@/components/DateMarquee";
 import ScrollLines from "@/components/ScrollLines";
-import OurStory from "@/components/OurStory";
+// import OurStory from "@/components/OurStory";
 import Details from "@/components/Details";
 import Schedule from "@/components/Schedule";
 import Gallery from "@/components/Gallery";
@@ -20,7 +20,7 @@ export default function Home() {
       <main>
         <Hero />
         <DateMarquee />
-        <OurStory />
+        {/* <OurStory /> */}
         <Details />
         <Schedule />
         <Gallery />
